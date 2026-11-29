@@ -1,0 +1,55 @@
+{
+  "$schema": "https://platform.uipath.com/schemas/processes/cloud/entry-points.json",
+  "entryPoints": [
+    {
+      "id": "RAICOIPerformer_Main",
+      "displayName": "RAI.COI Performer - Main",
+      "description": "Main entry point for RAI COI Performer process - processes queue items from Orchestrator",
+      "version": "1.0.0",
+      "workflow": "Main.xaml",
+      "parameters": [
+        {
+          "id": "in_str_ConfigFilename",
+          "displayName": "Config File Name",
+          "description": "Name of the configuration file stored in Orchestrator Storage Bucket",
+          "type": "string",
+          "default": "RAI.COI.Performer Config.xlsx",
+          "required": true
+        },
+        {
+          "id": "in_str_StorageBucketName",
+          "displayName": "Storage Bucket Name",
+          "description": "Orchestrator Storage Bucket containing the configuration file",
+          "type": "string",
+          "default": "COI",
+          "required": true
+        },
+        {
+          "id": "in_str_OrchestratorFolderPath",
+          "displayName": "Orchestrator Folder Path",
+          "description": "Orchestrator folder path for queue and assets (e.g., Development/RAI/COI)",
+          "type": "string",
+          "default": "Development/RAI/COI",
+          "required": true
+        },
+        {
+          "id": "in_int_MaxQueueProcessingLimit",
+          "displayName": "Max Queue Items to Process",
+          "description": "Maximum number of queue items to process per execution (0 = unlimited)",
+          "type": "integer",
+          "default": 0,
+          "required": false
+        }
+      ],
+      "allowedCaller": {
+        "user": true,
+        "trigger": true,
+        "orchestrator": true
+      },
+      "tags": ["COI", "Performer", "RAI"],
+      "priority": "normal",
+      "timeout": 3600,
+      "processType": "RPA"
+    }
+  ]
+}

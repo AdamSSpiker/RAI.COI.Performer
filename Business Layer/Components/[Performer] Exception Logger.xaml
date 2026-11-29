@@ -1,0 +1,60 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="PerformerExceptionLogger" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:sd="clr-namespace:System.Diagnostics;assembly=System" xmlns:ui="http://schemas.uipath.com/studio/activities/ui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+  <mva:VisualBasicSettings.VisualBasicImportNamespace>
+    <scg:List x:TypeArguments="x:String" Capacity="8">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </scg:List>
+  </mva:VisualBasicSettings.VisualBasicImportNamespace>
+  <Sequence DisplayName="[Performer] Exception Logger" sap:VirtualizedContainerService.HintSize="680,1000">
+    <Sequence.Arguments>
+      <InArgument x:TypeArguments="Dictionary(x:String, x:Object)" Name="io_TrnArgs" />
+      <InArgument x:TypeArguments="x:String" Name="in_ExceptionType" />
+      <InArgument x:TypeArguments="x:String" Name="in_ExceptionMessage" />
+    </Sequence.Arguments>
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="str_LogPath" />
+      <Variable x:TypeArguments="x:String" Name="str_LogEntry" />
+      <Variable x:TypeArguments="x:DateTime" Name="dt_Timestamp" Default="[DateTime.Now]" />
+    </Sequence.Variables>
+    <TryCatch DisplayName="Exception Logging" sap:VirtualizedContainerService.HintSize="658,860">
+      <TryCatch.Try>
+        <Sequence DisplayName="Log Exception" sap:VirtualizedContainerService.HintSize="616,760">
+          <Assign DisplayName="Set Log Path" sap:VirtualizedContainerService.HintSize="574,60">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">str_LogPath</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">"C:\logs\RAI_COI_Performer_Exceptions_" &amp; DateTime.Now.ToString("yyyyMMdd") &amp; ".log"</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Build Log Entry" sap:VirtualizedContainerService.HintSize="574,60">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">str_LogEntry</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">dt_Timestamp.ToString("yyyy-MM-dd HH:mm:ss") &amp; " | TX#" &amp; io_TrnArgs("TransactionNumber").ToString &amp; " | " &amp; in_ExceptionType &amp; " | " &amp; in_ExceptionMessage</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log to Orchestrator" sap:VirtualizedContainerService.HintSize="574,91" Level="Error" Message="[&quot;[PERFORMER] &quot; &amp; str_LogEntry]" />
+          <ui:AppendLine DisplayName="Append to Exception Log File" sap:VirtualizedContainerService.HintSize="574,91" Filename="[str_LogPath]" Line="[str_LogEntry]" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="x:Exception" DisplayName="Catch Logging Error" sap:VirtualizedContainerService.HintSize="680,16">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Sequence DisplayName="Handle Logging Error" sap:VirtualizedContainerService.HintSize="658,76">
+            <ui:LogMessage DisplayName="Log Fallback" sap:VirtualizedContainerService.HintSize="616,91" Level="Warn" Message="[PERFORMER] Failed to write exception to file - logged to Orchestrator only" />
+          </Sequence>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>

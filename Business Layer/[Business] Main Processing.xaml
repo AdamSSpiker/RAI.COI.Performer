@@ -1,0 +1,137 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="MainProcessing" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:sd="clr-namespace:System.Diagnostics;assembly=System" xmlns:ui="http://schemas.uipath.com/studio/activities/ui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+  <mva:VisualBasicSettings.VisualBasicImportNamespace>
+    <scg:List x:TypeArguments="x:String" Capacity="12">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </scg:List>
+  </mva:VisualBasicSettings.VisualBasicImportNamespace>
+  <Sequence DisplayName="[Business] Main Processing" sap:VirtualizedContainerService.HintSize="680,1600">
+    <Sequence.Arguments>
+      <InArgument x:TypeArguments="Dictionary(x:String, x:Object)" Name="io_Config" />
+      <InArgument x:TypeArguments="Dictionary(x:String, x:Object)" Name="io_TrnArgs" />
+    </Sequence.Arguments>
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="str_FinalAction" Default="Approve" />
+      <Variable x:TypeArguments="x:Int32" Name="int_DaysToExpire" />
+      <Variable x:TypeArguments="x:String" Name="str_ExpirationDate" />
+      <Variable x:TypeArguments="x:String" Name="str_CoverageType" />
+    </Sequence.Variables>
+    <TryCatch DisplayName="COI Processing Logic" sap:VirtualizedContainerService.HintSize="658,1460">
+      <TryCatch.Try>
+        <Sequence DisplayName="Process COI" sap:VirtualizedContainerService.HintSize="616,1360">
+          <ui:LogMessage DisplayName="Log: Processing Starting" sap:VirtualizedContainerService.HintSize="574,91" Level="Info" Message="[RAI.COI Performer] Main processing logic starting" />
+          <Assign DisplayName="Extract ExpirationDate" sap:VirtualizedContainerService.HintSize="574,60">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">str_ExpirationDate</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">io_TrnArgs("ExpirationDate").ToString</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Extract CoverageType" sap:VirtualizedContainerService.HintSize="574,60">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">str_CoverageType</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">io_TrnArgs("CoverageType").ToString</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Sequence DisplayName="Business Decision Engine" sap:VirtualizedContainerService.HintSize="574,364">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:DateTime" Name="dt_ExpirationDate" />
+              <Variable x:TypeArguments="x:DateTime" Name="dt_CurrentExpiration" />
+            </Sequence.Variables>
+            <If DisplayName="Parse and Validate Dates" sap:VirtualizedContainerService.HintSize="552,276">
+              <If.Condition>
+                <InArgument x:TypeArguments="x:Boolean">CBool(DateTime.TryParse(str_ExpirationDate, dt_ExpirationDate))</InArgument>
+              </If.Condition>
+              <If.Then>
+                <Sequence DisplayName="Dates Valid - Apply Rules" sap:VirtualizedContainerService.HintSize="530,188">
+                  <Assign DisplayName="Calculate Days to Expiration" sap:VirtualizedContainerService.HintSize="488,60">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">int_DaysToExpire</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">CDec(dt_ExpirationDate - DateTime.Now).Days</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If DisplayName="Apply Business Rules" sap:VirtualizedContainerService.HintSize="488,100">
+                    <If.Condition>
+                      <InArgument x:TypeArguments="x:Boolean">int_DaysToExpire &lt; 30 AndAlso int_DaysToExpire &gt;= 0</InArgument>
+                    </If.Condition>
+                    <If.Then>
+                      <Assign DisplayName="Rule 1: Urgent Renewal" sap:VirtualizedContainerService.HintSize="466,60">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:String">str_FinalAction</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:String">NeedsReview</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </If.Then>
+                    <If.Else>
+                      <If DisplayName="Else: Check Other Rules" sap:VirtualizedContainerService.HintSize="466,20">
+                        <If.Condition>
+                          <InArgument x:TypeArguments="x:Boolean">int_DaysToExpire &lt; 0</InArgument>
+                        </If.Condition>
+                        <If.Then>
+                          <Assign DisplayName="Rule 2: Expired - Reject" sap:VirtualizedContainerService.HintSize="444,60">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">str_FinalAction</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">Reject</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </If.Then>
+                      </If>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Invalid Date - Flag for Review" sap:VirtualizedContainerService.HintSize="530,76">
+                  <Assign DisplayName="Set Action: Flag" sap:VirtualizedContainerService.HintSize="488,60">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">str_FinalAction</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">NeedsReview</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+          <Assign DisplayName="Store Processing Result" sap:VirtualizedContainerService.HintSize="574,60">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">io_TrnArgs("ProcessingResult")</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">str_FinalAction</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log: Decision Made" sap:VirtualizedContainerService.HintSize="574,91" Level="Info" Message="[&quot;[RAI.COI Performer] Business decision: &quot; &amp; str_FinalAction &amp; &quot; (Days to expire: &quot; &amp; int_DaysToExpire.ToString &amp; &quot;)&quot;]" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="x:Exception" DisplayName="Catch Processing Error" sap:VirtualizedContainerService.HintSize="680,16">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Sequence DisplayName="Handle Processing Error" sap:VirtualizedContainerService.HintSize="658,120">
+            <ui:LogMessage DisplayName="Log Error" sap:VirtualizedContainerService.HintSize="616,91" Level="Error" Message="[EX] Main processing failed" />
+            <Throw DisplayName="Rethrow" Exception="[lastException]" />
+          </Sequence>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>

@@ -1,0 +1,69 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="SendStatusEmail" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:sd="clr-namespace:System.Diagnostics;assembly=System" xmlns:ui="http://schemas.uipath.com/studio/activities/ui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+  <mva:VisualBasicSettings.VisualBasicImportNamespace>
+    <scg:List x:TypeArguments="x:String" Capacity="12">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </scg:List>
+  </mva:VisualBasicSettings.VisualBasicImportNamespace>
+  <Sequence DisplayName="[Outlook] Send Status Email" sap:VirtualizedContainerService.HintSize="680,1200">
+    <Sequence.Arguments>
+      <InArgument x:TypeArguments="Dictionary(x:String, x:Object)" Name="io_Config" />
+      <InArgument x:TypeArguments="Dictionary(x:String, x:Object)" Name="io_TrnArgs" />
+    </Sequence.Arguments>
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="str_To" />
+      <Variable x:TypeArguments="x:String" Name="str_Subject" />
+      <Variable x:TypeArguments="x:String" Name="str_Body" />
+    </Sequence.Variables>
+    <TryCatch DisplayName="Email Sending" sap:VirtualizedContainerService.HintSize="658,1060">
+      <TryCatch.Try>
+        <Sequence DisplayName="Build and Send Email" sap:VirtualizedContainerService.HintSize="616,960">
+          <Assign DisplayName="Set Email Recipient" sap:VirtualizedContainerService.HintSize="574,60">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">str_To</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">io_Config("EMAIL_ADDRESS_STATUS_REPORT").ToString</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Set Email Subject" sap:VirtualizedContainerService.HintSize="574,60">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">str_Subject</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">"COI Processed: " &amp; io_TrnArgs("PolicyNumber").ToString &amp; " - " &amp; io_TrnArgs("FinalAction").ToString</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Build Email Body" sap:VirtualizedContainerService.HintSize="574,60">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">str_Body</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">"Transaction: " &amp; io_TrnArgs("TransactionNumber").ToString &amp; vbCrLf &amp; "Policy Number: " &amp; io_TrnArgs("PolicyNumber").ToString &amp; vbCrLf &amp; "Final Action: " &amp; io_TrnArgs("FinalAction").ToString &amp; vbCrLf &amp; "Processed at: " &amp; DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log: Email Sending" sap:VirtualizedContainerService.HintSize="574,91" Level="Info" Message="[&quot;[Outlook] Sending status email to: &quot; &amp; str_To]" />
+          <ui:SendOutlookMail DisplayName="Send Email" sap:VirtualizedContainerService.HintSize="574,139" Bcc="" Body="[str_Body]" Cc="" Subject="[str_Subject]" To="[str_To]" />
+          <ui:LogMessage DisplayName="Log: Email Sent" sap:VirtualizedContainerService.HintSize="574,91" Level="Info" Message="[Outlook] Status email sent successfully" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="x:Exception" DisplayName="Catch Email Error" sap:VirtualizedContainerService.HintSize="680,16">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Sequence DisplayName="Handle Email Error" sap:VirtualizedContainerService.HintSize="658,120">
+            <ui:LogMessage DisplayName="Log: Email Error" sap:VirtualizedContainerService.HintSize="616,91" Level="Warn" Message="[EX] Failed to send status email" />
+          </Sequence>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>
