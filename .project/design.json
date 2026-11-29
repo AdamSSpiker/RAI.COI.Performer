@@ -1,0 +1,12 @@
+{
+  "Tags": [
+    {
+      "Key": "REF"
+    },
+    {
+      "Key": "DCLI"
+    }
+  ],
+  "SeparateRuntimeDependencies": true,
+  "IncludeSources": true
+}

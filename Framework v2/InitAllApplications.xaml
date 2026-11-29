@@ -1,0 +1,310 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Initialize_Applications" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:dac="clr-namespace:DCLI_Library.Applications.Chrome;assembly=DCLI.Library" xmlns:dauf="clr-namespace:DCLI_Library.Applications.UiPath.FrameworkActivities;assembly=DCLI.Library" xmlns:daul="clr-namespace:DCLI_Library.Applications.UiPath.Logs;assembly=DCLI.Library" xmlns:dl="clr-namespace:DCLI_Library_Terminals.LoginManager;assembly=DCLI.Library.Terminals" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mg="clr-namespace:Microsoft.Graph;assembly=Microsoft.Graph" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uma="clr-namespace:UiPath.MicrosoftOffice365.Activities;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umam="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_SystemError" Type="OutArgument(s:Exception)" />
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="io_Config" Type="InOutArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>818.4,2551.2</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Initialization_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Management.Automation</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Enums</x:String>
+      <x:String>Microsoft.Graph</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail</x:String>
+      <x:String>Library_DCLI.Applications.UiPath.FrameworkActivities</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.Database</x:String>
+      <x:String>Library_DCLI.Database</x:String>
+      <x:String>UiPath.Activities.System</x:String>
+      <x:String>UiPath.Database.Activities</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>UiPath.Activities.Contracts</x:String>
+      <x:String>Library_DCLI.Applications.Amazon_S3</x:String>
+      <x:String>UiPath.AmazonWebServices.Models</x:String>
+      <x:String>UiPath.AmazonWebServices.Core</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.AmazonWebServices.Activities</x:String>
+      <x:String>UiPath.AmazonWebServices.Activities.S3.Buckets</x:String>
+      <x:String>UiPath.AmazonWebServices.Activities.S3.Objects</x:String>
+      <x:String>Library_DCLI.Applications.Chrome</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>DCLI_Library_Terminals.Terminals</x:String>
+      <x:String>DCLI_Library_Terminals.LoginManager</x:String>
+      <x:String>DCLI_Library.Applications.UiPath.Logs</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>DCLI_Library.Applications.UiPath.FrameworkActivities</x:String>
+      <x:String>DCLI_Library.Applications.Chrome</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Management.Automation</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>netstandard</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph.Core</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.AmazonWebServices.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>Library_DCLI</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.Database</AssemblyReference>
+      <AssemblyReference>Library_DCLI.ViewModels</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>System.Net.ServicePoint</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.Activities.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.AmazonWebServices</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>DCLI.Library.Terminals.ViewModels</AssemblyReference>
+      <AssemblyReference>DCLI.Library.Terminals</AssemblyReference>
+      <AssemblyReference>DCLI.Library</AssemblyReference>
+      <AssemblyReference>DCLI.Library.ViewModels</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Open applications used in the process and do necessary initialization procedures (e.g., login)." DisplayName="Initialize All Applications" sap:VirtualizedContainerService.HintSize="1234,2303" sap2010:WorkflowViewState.IdRef="Sequence_9">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Default="Init All Applications" Name="str_TaskName" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <TryCatch DisplayName="[Try Catch] Init All Applications" sap:VirtualizedContainerService.HintSize="551,2249" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="[TRY]" sap:VirtualizedContainerService.HintSize="513,1998" sap2010:WorkflowViewState.IdRef="Sequence_11">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <daul:_DCLI__Log_Execution_Event in_str_EventID="{x:Null}" DisplayName="[DCLI] Log Execution Event" sap:VirtualizedContainerService.HintSize="479,251" sap2010:WorkflowViewState.IdRef="_DCLI__Log_Execution_Event_2" in_str_EventName="[str_TaskName]" in_str_EventState="Started" in_str_EventType="Task" in_str_ExceptionMessage="[If(&#xA;    io_Config(&quot;SystemError&quot;) IsNot Nothing AndAlso TypeOf io_Config(&quot;SystemError&quot;) Is Exception,&#xA;    CType(io_Config(&quot;SystemError&quot;), Exception).Message,&#xA;    String.Empty&#xA;)]" in_str_LogLevel="Info" in_str_ProjectID="[io_Config(&quot;ProjectId&quot;).ToString]" in_str_ProjectName="[io_Config(&quot;ProjectName&quot;).ToString]" />
+          <uma:Office365ApplicationScope CertificateAsBase64="{x:Null}" CertificatePassword="{x:Null}" ContinueOnError="{x:Null}" OAuth2Username="{x:Null}" Password="{x:Null}" SecureApplicationSecret="{x:Null}" SecurePassword="{x:Null}" Timeout="{x:Null}" Username="{x:Null}" sap2010:Annotation.AnnotationText="Send Startup Email" ApplicationId="[io_Config(&quot;outlook_O365_App_ID&quot;).ToString]" ApplicationSecret="[io_Config(&quot;outlook_O365_App_Secret&quot;).ToString]" AuthenticationType="ApplicationIdAndSecret" DisplayName="[Microsoft Office 365 Scope] Bot Started" Environment="Global" sap:VirtualizedContainerService.HintSize="479,88" sap2010:WorkflowViewState.IdRef="Office365ApplicationScope_1" OAuthApplication="UiPath" Services="Mail" Tenant="[io_Config(&quot;outlook_O365_Tenant&quot;).ToString]">
+            <uma:Office365ApplicationScope.Body>
+              <ActivityAction x:TypeArguments="mg:GraphServiceClient">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="mg:GraphServiceClient" Name="ParentScope" />
+                </ActivityAction.Argument>
+                <umam:SendMail AttachmentsCollection="{x:Null}" Bcc="{x:Null}" ReplyTo="{x:Null}" Account="[io_Config(&quot;Outlook_SendEmailsAs&quot;).ToString]" Body="[&quot;Hi,&quot; + environment.NewLine + &#xA;environment.NewLine + &#xA;io_Config(&quot;BOT_Initialization_Body&quot;).ToString +  &quot; &quot; + now.ToString + environment.NewLine + &#xA;environment.NewLine + &#xA;environment.NewLine + &#xA;&quot;Regards,&quot; + environment.NewLine + &#xA;io_Config(&quot;Outlook_Mail_Signature&quot;).ToString]" Cc="[io_Config(&quot;EMAIL_ADDRESS_STATUS_REPORT_CC&quot;).ToString.Split(&quot;,&quot;c).Select(Function(email) email.Trim()).ToArray()]" DisplayName="[Send Mail] Bot Started Email" From="[io_Config(&quot;Outlook_SendEmailsAs&quot;).ToString]" sap:VirtualizedContainerService.HintSize="433.6,354.4" sap2010:WorkflowViewState.IdRef="SendMail_2" Importance="Normal" IsBodyHTML="False" IsDraft="False" Subject="[io_Config(&quot;BOT_Initialization_Subject&quot;).ToString+&quot; &quot;+Now.ToString]" To="[io_Config(&quot;EMAIL_ADDRESS_STATUS_REPORT&quot;).ToString.Split(&quot;,&quot;c).Select(Function(email) email.Trim()).ToArray()]">
+                  <umam:SendMail.Attachments>
+                    <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                  </umam:SendMail.Attachments>
+                </umam:SendMail>
+              </ActivityAction>
+            </uma:Office365ApplicationScope.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </uma:Office365ApplicationScope>
+          <ui:MultipleAssign sap2010:Annotation.AnnotationText="[Automation Config Add Ons]&#xA;&#xA;BrowserSession = Set in Init All Apps, Renew per transaction&#xA;CType(config(&quot;BrowserSession&quot;), UiElement)&#xA;&#xA;dbConnection = set in Init All Apps, Renew per transaction&#xA;CType(config(&quot;dbConnection &quot;), UiPath.Database.DatabaseConnection)&#xA;" DisplayName="[Multiple Assign] - Config Add ons" sap:VirtualizedContainerService.HintSize="479,311" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+            <ui:MultipleAssign.AssignOperations>
+              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="16">
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="x:Object">[io_Config("dbConnection")]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="x:Object">[new UiPath.Database.DatabaseConnection]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="x:Object">[io_Config("BrowserSession")]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="x:Object">[new UiElement]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+              </scg:List>
+            </ui:MultipleAssign.AssignOperations>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:MultipleAssign>
+          <daul:_DCLI__Throw_Exception in_b_IsPostpone="{x:Null}" in_b_IsRetry="{x:Null}" in_str_ScreenshotDestination="{x:Null}" out_str_ScreenshotFilePath="{x:Null}" sap2010:Annotation.AnnotationText="[IF] No Run Time Arguments...&#xA;!Terminate Bot!&#xA;&#xA;IF KEY run time arguments are missing, Bot must FAIL loudly.&#xA;&#xA;Putting here instead of INIT as there are other END processes that (may) use IO_CONFIG dictionary. we need it populated." DisplayName="[DCLI] Throw Exception" sap:VirtualizedContainerService.HintSize="479,398" sap2010:WorkflowViewState.IdRef="_DCLI__Throw_Exception_2" in_b_ExceptionExpression="[io_Config.ContainsKey(&quot;YourManditoryRunTimeArguments&quot;) AndAlso&#xA;String.IsNullOrEmpty(io_Config(&quot;YourManditoryRunTimeArguments&quot;).ToString)]" in_b_IsFault="False" in_str_ExceptionMessage="Missing runtime argument(s)." in_str_ExceptionType="System Exception">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </daul:_DCLI__Throw_Exception>
+          <dauf:_DCLI__Kill_Processes DisplayName="[DCLI] Kill Processes" sap:VirtualizedContainerService.HintSize="479,122" sap2010:WorkflowViewState.IdRef="_DCLI__Kill_Processes_1" in_arr_ProcessesToKill="[io_Config(&quot;Kill_Processes_Init&quot;).ToString.Split(&quot;,&quot;c)]" />
+          <dac:_DCLI__Chrome_Settings in_arr_SiteSafeList="{x:Null}" in_str_ShowDownloads="{x:Null}" sap2010:Annotation.AnnotationText="(OPTIONAL)&#xD;&#xA;&#xD;&#xA;=PDF=&#xA;Chrome toggle to enable PDF download, vs open directly in chrome.&#xD;&#xA;&#xD;&#xA;=Multi Download=&#xD;&#xA;Chrome toggle to enable Multi-Downloads from a website. &#xA;&#xA;As well as an option to add a domain to the safe list.&#xD;&#xA;&#xD;&#xA;=Show Downloads=" DisplayName="[DCLI] Chrome Settings" sap:VirtualizedContainerService.HintSize="479,305" sap2010:WorkflowViewState.IdRef="_DCLI__Chrome_Settings_1" in_str_EnableMultiDownloads="Enable" in_str_PdfManagment="Download">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </dac:_DCLI__Chrome_Settings>
+          <dl:_DCLI__Terminal_Login_Manager in_obj_Browser_Session="{x:Null}" DisplayName="[DCLI] Terminal Login Manager" sap:VirtualizedContainerService.HintSize="479,149" sap2010:WorkflowViewState.IdRef="_DCLI__Terminal_Login_Manager_1" in_b_CloseActiveBrowsers="False" in_b_IncognitoMode="False" in_b_Logout="False" in_str_Terminal="APMT" out_obj_Browser_Session="[io_Config(&quot;BrowserSession&quot;)]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </dl:_DCLI__Terminal_Login_Manager>
+          <daul:_DCLI__Throw_Exception in_b_IsPostpone="{x:Null}" in_b_IsRetry="{x:Null}" in_str_ScreenshotDestination="{x:Null}" out_str_ScreenshotFilePath="{x:Null}" sap2010:Annotation.AnnotationText="IF Terminal Login Failed&#xA;&#xA;Test terminal login in the INIT to ensure there are no portal login issues. Stop the bot if there are." DisplayName="[DCLI] Throw Exception" sap:VirtualizedContainerService.HintSize="479,314" sap2010:WorkflowViewState.IdRef="_DCLI__Throw_Exception_1" in_b_ExceptionExpression="[io_Config(&quot;BrowserSession&quot;) Is Nothing OrElse&#xA;CType(io_Config(&quot;BrowserSession&quot;), UiElement) Is Nothing OrElse&#xA;String.IsNullOrEmpty(CType(io_Config(&quot;BrowserSession&quot;), UiElement).ImageBase64)]" in_b_IsFault="False" in_str_ExceptionMessage="A problem occurred while logging into web terminal." in_str_ExceptionType="System Exception">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </daul:_DCLI__Throw_Exception>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="517,22" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="[SysEx]" sap:VirtualizedContainerService.HintSize="511,338" sap2010:WorkflowViewState.IdRef="Sequence_14">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="[Log Message] - SysEx" sap:VirtualizedContainerService.HintSize="434,173" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Error]" Message="[&quot;[SysEx] &quot; +exception.message]" />
+              <Assign DisplayName="[Assign] System Error" sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="s:Exception">[out_SystemError]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="s:Exception">[exception]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <daul:_DCLI__Log_Execution_Event in_str_EventID="{x:Null}" DisplayName="[DCLI] Log Execution Event" sap:VirtualizedContainerService.HintSize="334.4,172" sap2010:WorkflowViewState.IdRef="_DCLI__Log_Execution_Event_3" in_str_EventName="[str_TaskName]" in_str_EventState="Finished" in_str_EventType="Task" in_str_ExceptionMessage="[If(&#xA;    io_Config(&quot;SystemError&quot;) IsNot Nothing AndAlso TypeOf io_Config(&quot;SystemError&quot;) Is Exception,&#xA;    CType(io_Config(&quot;SystemError&quot;), Exception).Message,&#xA;    String.Empty&#xA;)]" in_str_LogLevel="Info" in_str_ProjectID="[io_Config(&quot;ProjectId&quot;).ToString]" in_str_ProjectName="[io_Config(&quot;ProjectName&quot;).ToString]" />
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>

@@ -1,0 +1,57 @@
+{
+  "DisplayName": "Main",
+  "Tooltip": null,
+  "HelpLink": null,
+  "Color": null,
+  "OriginalIconFileName": null,
+  "Arguments": [
+    {
+      "Name": "in_str_ConfigFilename",
+      "DisplayName": "in_str_ConfigFilename",
+      "Category": null,
+      "Tooltip": "name of config file for this bot process (that is stored in Storage bucket)",
+      "Placeholder": "[Bot Name] Performer_Config.xlsx",
+      "Widget": null,
+      "IsRequired": false,
+      "IsPrincipal": true,
+      "ArgumentType": 0,
+      "DataSourceItems": null
+    },
+    {
+      "Name": "in_str_StorageBucketName",
+      "DisplayName": "in_str_StorageBucketName",
+      "Category": null,
+      "Tooltip": "Storage Bucket for this bot process",
+      "Placeholder": "Storage_Bucket",
+      "Widget": null,
+      "IsRequired": false,
+      "IsPrincipal": true,
+      "ArgumentType": 0,
+      "DataSourceItems": null
+    },
+    {
+      "Name": "in_str_OrchestratorFolderPath",
+      "DisplayName": "in_str_OrchestratorFolderPath",
+      "Category": null,
+      "Tooltip": "Allows the Orchestrator folder name where the queue is created to be passed as an argument, instead of only being defined in the configuration file.",
+      "Placeholder": "{Environment}/Modern/Folder/Path",
+      "Widget": null,
+      "IsRequired": false,
+      "IsPrincipal": true,
+      "ArgumentType": 0,
+      "DataSourceItems": null
+    },
+    {
+      "Name": "in_int_MaxQueueProcessingLimit",
+      "DisplayName": "in_int_MaxQueueProcessingLimit",
+      "Category": null,
+      "Tooltip": null,
+      "Placeholder": null,
+      "Widget": null,
+      "IsRequired": false,
+      "IsPrincipal": true,
+      "ArgumentType": 0,
+      "DataSourceItems": null
+    }
+  ]
+}

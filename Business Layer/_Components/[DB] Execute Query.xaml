@@ -1,0 +1,244 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="__DB__Execute_Query" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:daul="clr-namespace:DCLI_Library.Applications.UiPath.Logs;assembly=DCLI.Library" xmlns:dd="clr-namespace:DCLI_Library.Database;assembly=DCLI.Library" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_TransactionItem" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Kepp your dictionary In/Out so-as to refresh your db connection." Name="io_Config" Type="InOutArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="out_dt_TransactionData" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="io_TrnArgs" Type="InOutArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>818.4,2260.8</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>__DB__Execute_Query_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Enums</x:String>
+      <x:String>Microsoft.Graph</x:String>
+      <x:String>UiPath.Database</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>Library_DCLI.Applications.UiPath.FrameworkActivities</x:String>
+      <x:String>Library_DCLI.Database</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail</x:String>
+      <x:String>Library_DCLI.Applications.UiPath.Logs</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Activities.System</x:String>
+      <x:String>UiPath.Database.Activities</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>DCLI_Library.Database</x:String>
+      <x:String>DCLI_Library.Applications.UiPath.Logs</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.AmazonWebServices</AssemblyReference>
+      <AssemblyReference>netstandard</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph.Core</AssemblyReference>
+      <AssemblyReference>UiPath.Database</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.AmazonWebServices.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>Library_DCLI</AssemblyReference>
+      <AssemblyReference>Library_DCLI.ViewModels</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>System.Net.ServicePoint</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>DCLI.Library.ViewModels</AssemblyReference>
+      <AssemblyReference>DCLI.Library</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap2010:Annotation.AnnotationText="Sample Database Query Execution" DisplayName="[DB] Execute Query" sap:VirtualizedContainerService.HintSize="860.0000000000001,2534.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Default="DB Execute Query" Name="str_TaskName" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <TryCatch DisplayName="[Try Catch] Execute Query" sap:VirtualizedContainerService.HintSize="507.2,2480" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="[TRY]" sap:VirtualizedContainerService.HintSize="416,1622.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Name="sql_Query" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <daul:_DCLI__Log_Execution_Event in_str_EventID="{x:Null}" DisplayName="[DCLI] Log Execution Event" sap:VirtualizedContainerService.HintSize="382.4,536" sap2010:WorkflowViewState.IdRef="_DCLI__Log_Execution_Event_2" in_str_EventName="[str_TaskName]" in_str_EventState="Started" in_str_EventType="Task" in_str_ExceptionMessage="[If(&#xA;    io_Config(&quot;SystemError&quot;) IsNot Nothing AndAlso TypeOf io_Config(&quot;SystemError&quot;) Is Exception,&#xA;    CType(io_Config(&quot;SystemError&quot;), Exception).Message,&#xA;    String.Empty&#xA;)]" in_str_ProjectID="[io_Config(&quot;ProjectId&quot;).ToString]" in_str_ProjectName="[io_Config(&quot;ProjectName&quot;).ToString]" />
+          <dd:_DCLI__DB_Manager_Pro out_dbc_Connection="{x:Null}" sap2010:Annotation.AnnotationText="DB Connection Manager Pro is in Beta Testing - do not use at this time" DisplayName="[DCLI] Database Manager Pro" sap:VirtualizedContainerService.HintSize="382.4,300" sap2010:WorkflowViewState.IdRef="_DCLI__DB_Manager_Pro_1" in_dbc_ExistingConnection="[CType(io_Config(&quot;dbConnection&quot;),uipath.Database.DatabaseConnection)]" in_dict_Replacers="[new System.Collections.Generic.Dictionary(Of System.String, System.String) From { { &quot;@Variable1&quot;, &quot;Value1&quot; } }]" in_int_DbTimeout="30000" in_int_RetryNumber="3" in_strStorageBucket="[io_Config(&quot;BucketName&quot;).ToString]" in_str_DatabaseName="[io_Config(&quot;SQL_DatabaseName&quot;).ToString]" in_str_OrchestratorFolder="[io_Config(&quot;OrchestratorFolder&quot;).ToString]" in_str_ServerName="AWSSTG" in_str_SqlFileName="[io_Config(&quot;SQL_FileName&quot;).ToString]" in_str_WorkingPath="[io_Config(&quot;WorkingPath&quot;).ToString]" in_ts_RetryInterval="[TimeSpan.FromSeconds(15)]" out_dt_SqlResults="[out_dt_TransactionData]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </dd:_DCLI__DB_Manager_Pro>
+          <dd:_DCLI__DB_Connection_Manager sap2010:Annotation.AnnotationText="DB Connection is initlized in the Init All Applications.&#xA;This activity will validate the state of the db connector, reconnect if needed.&#xA;&#xA;TO DO:&#xA;1. Update Database Server with a dynamic var from config using any of the available drop down server options&#xA;2. Update Database Name if known, otherwise default server is root (ensure your sql is calling the database name)" DisplayName="[DCLI] DB Connection Manager" sap:VirtualizedContainerService.HintSize="382.4,340" sap2010:WorkflowViewState.IdRef="_DCLI__DB_Connection_Manager_1" in_dbc_Connection="[CType(io_Config(&quot;dbConnection&quot;),uipath.Database.DatabaseConnection)]" in_str_DatabaseName="[io_Config(&quot;DatabaseName&quot;).ToString]" in_str_DbServer="AWSDEV" out_dbc_Connection="[io_Config(&quot;dbConnection&quot;)]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </dd:_DCLI__DB_Connection_Manager>
+          <dd:_DCLI___SQL_Query_Builder sap2010:Annotation.AnnotationText="TO DO&#xA;1. Update storage bucket FILENAME.&#xA;2. Update sql replacers" DisplayName="[DCLI] .sql File - Query Builder" sap:VirtualizedContainerService.HintSize="382.4,212" sap2010:WorkflowViewState.IdRef="_DCLI___SQL_Query_Builder_1" in_b_Overwrite_Existing_File="True" in_dict_Replacement_Parameters="[New Dictionary(Of String, String) From {&#xA;{&quot;@Id&quot;,&quot;Id&quot;}&#xA;}]" in_str_Orchestrator_Folder="[io_Config(&quot;OrchestratorFolder&quot;).ToString]" in_str_SQL_Filename="[io_Config(&quot;Filename HERE&quot;).ToString]" in_str_Storage_Bucket="[io_Config(&quot;StorageBucket&quot;).ToString]" in_str_WorkingPath="[io_Config(&quot;WorkingPath&quot;).ToString]" out_str_SQL_Query="[sql_Query]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </dd:_DCLI___SQL_Query_Builder>
+          <dd:_DCLI__Execute_Query sap2010:Annotation.AnnotationText="Dcli Execture Query contains retrie scopes built in" DisplayName="[DCLI] Execute Query" sap:VirtualizedContainerService.HintSize="382.4,174.4" sap2010:WorkflowViewState.IdRef="_DCLI__Execute_Query_1" in_dbc_Connection="[CType(io_Config(&quot;dbConnection&quot;),uipath.Database.DatabaseConnection)]" in_int_RetryCount="3" in_int_RetryInterval="[TimeSpan.FromSeconds(15)]" in_int_Timeout="30000" in_str_SqlQuery="[sql_Query]" out_dt_SqlResults="[out_dt_TransactionData]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </dd:_DCLI__Execute_Query>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="473.6,410.4" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="[SysEx]" sap:VirtualizedContainerService.HintSize="467.2,339.2" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="[Log Message] - SysEx" sap:VirtualizedContainerService.HintSize="433.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Error]" Message="[&quot;[SysEx] &quot; +exception.message]" />
+              <Assign DisplayName="[Assign] System Error" sap:VirtualizedContainerService.HintSize="433.6,104.8" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Object">[io_Config("SystemError")]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Object">[exception]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <daul:_DCLI__Log_Execution_Event in_str_EventID="{x:Null}" DisplayName="[DCLI] Log Execution Event" sap:VirtualizedContainerService.HintSize="334.4,172" sap2010:WorkflowViewState.IdRef="_DCLI__Log_Execution_Event_1" in_str_EventName="[str_TaskName]" in_str_EventState="Finished" in_str_EventType="Task" in_str_ExceptionMessage="[If(&#xA;    io_Config(&quot;SystemError&quot;) IsNot Nothing AndAlso TypeOf io_Config(&quot;SystemError&quot;) Is Exception,&#xA;    CType(io_Config(&quot;SystemError&quot;), Exception).Message,&#xA;    String.Empty&#xA;)]" in_str_ProjectID="[io_Config(&quot;ProjectId&quot;).ToString]" in_str_ProjectName="[io_Config(&quot;ProjectName&quot;).ToString]" />
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>
